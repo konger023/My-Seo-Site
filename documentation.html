@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documentation - CSV 2 Sheets</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #0f0f0f;
+            --bg-secondary: #1a1a1a;
+            --bg-tertiary: #262626;
+            --text-primary: #ffffff;
+            --text-secondary: #a3a3a3;
+            --accent: #10b981;
+            --accent-hover: #059669;
+            --border: #404040;
+            --gradient: linear-gradient(135deg, #10b981, #3b82f6);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        header {
+            background: rgba(15, 15, 15, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .logo::before {
+            content: '📊';
+            margin-right: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.3s;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--text-primary);
+        }
+
+        .docs-layout {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 3rem;
+            padding: 2rem 0;
+            min-height: calc(100vh - 200px);
+        }
+
+        .sidebar {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 1rem;
+            padding: 2rem;
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+
+        .sidebar h3 {
+            color: var(--text-primary);
+            font-size: 1.125rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .sidebar-nav {
+            list-style: none;
+        }
+
+        .sidebar-nav li {
+            margin-bottom: 0.5rem;
+        }
+
+        .sidebar-nav a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            padding: 0.5rem;
+            display: block;
+            border-radius: 0.5rem;
+            transition: all 0.3s;
+        }
+
+        .sidebar-nav a:hover,
+        .sidebar-nav a.active {
+            background: var(--bg-tertiary);
+            color: var(--accent);
+        }
+
+        .docs-content {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 1rem;
+            padding: 3rem;
+        }
+
+        .docs-header {
+            margin-bottom: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .docs-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .docs-subtitle {
+            font-size: 1.125rem;
+            color: var(--text-secondary);
+        }
+
+        .section {
+            margin-bottom: 3rem;
+        }
+
+        .section h2 {
+            font-size: 1.75rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+            padding-top: 1rem;
+        }
+
+        .section h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin: 1.5rem 0 1rem;
+            color: var(--accent);
+        }
+
+        .section p {
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+            line-height: 1.7;
+        }
+
+        .code-block {
+            background: var(--bg-primary);
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+            font-size: 0.875rem;
+            overflow-x: auto;
+        }
+
+        .code-block code {
+            color: var(--accent);
+        }
+
+        .step-list {
+            list-style: none;
+            counter-reset: step-counter;
+        }
+
+        .step-list li {
+            counter-increment: step-counter;
+            margin-bottom: 1.5rem;
+            padding-left: 3rem;
+            position: relative;
+        }
+
+        .step-list li::before {
+            content: counter(step-counter);
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 2rem;
+            height: 2rem;
+            background: var(--gradient);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.875rem;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .feature-item {
+            background: var(--bg-primary);
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+        }
+
+        .feature-item h4 {
+            color: var(--text-primary);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .feature-item p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin: 0;
+        }
+
+        .alert {
+            padding: 1rem 1.5rem;
+            border-radius: 0.5rem;
+            margin: 1rem 0;
+            border-left: 4px solid var(--accent);
+            background: rgba(16, 185, 129, 0.1);
+        }
+
+        .alert-title {
+            font-weight: 600;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .alert-content {
+            color: var(--text-secondary);
+            margin: 0;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            margin: 1rem 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--bg-primary);
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+        }
+
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        td {
+            color: var(--text-secondary);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.75rem 1.25rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            margin-top: 1rem;
+        }
+
+        .btn-primary {
+            background: var(--gradient);
+            color: white;
+            box-shadow: 0 4px 14px rgba(16, 185, 129, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+        }
+
+        footer {
+            background: var(--bg-tertiary);
+            border-top: 1px solid var(--border);
+            padding: 3rem 0 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h4 {
+            color: var(--text-primary);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .footer-section a {
+            display: block;
+            color: var(--text-secondary);
+            text-decoration: none;
+            margin-bottom: 0.5rem;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: var(--accent);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid var(--border);
+            padding-top: 2rem;
+            text-align: center;
+        }
+
+        .footer-bottom p {
+            color: var(--text-secondary);
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .docs-layout {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .sidebar {
+                position: static;
+            }
+            
+            .docs-content {
+                padding: 2rem;
+            }
+            
+            .docs-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">CSV 2 Sheets</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="features.html">Features</a></li>
+                <li><a href="pricing.html">Pricing</a></li>
+                <li><a href="documentation.html" class="active">Docs</a></li>
+                <li><a href="support.html">Support</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div class="docs-layout">
+            <aside class="sidebar">
+                <h3>Documentation</h3>
+                <ul class="sidebar-nav">
+                    <li><a href="#getting-started" class="active">Getting Started</a></li>
+                    <li><a href="#installation">Installation</a></li>
+                    <li><a href="#basic-usage">Basic Usage</a></li>
+                    <li><a href="#advanced-features">Advanced Features</a></li>
+                    <li><a href="#configuration">Configuration</a></li>
+                    <li><a href="#troubleshooting">Troubleshooting</a></li>
+                    <li><a href="#api-reference">API Reference</a></li>
+                    <li><a href="#changelog">Changelog</a></li>
+                </ul>
+            </aside>
+
+            <main class="docs-content">
+                <div class="docs-header">
+                    <h1 class="docs-title">Documentation</h1>
+                    <p class="docs-subtitle">Complete guide to using CSV 2 Sheets effectively</p>
+                </div>
+
+                <section id="getting-started" class="section">
+                    <h2>Getting Started</h2>
+                    <p>CSV 2 Sheets is a powerful Chrome extension that seamlessly converts CSV files into Google Sheets. This documentation will guide you through installation, setup, and usage.</p>
+                    
+                    <div class="alert">
+                        <div class="alert-title">Quick Start</div>
+                        <p class="alert-content">New to CSV 2 Sheets? Follow our quick start guide to get up and running in less than 5 minutes.</p>
+                    </div>
+
+                    <h3>What You'll Learn</h3>
+                    <ul>
+                        <li>How to install and configure CSV 2 Sheets</li>
+                        <li>Basic CSV processing workflows</li>
+                        <li>Advanced features and customization options</li>
+                        <li>Troubleshooting common issues</li>
+                        <li>API integration for developers</li>
+                    </ul>
+                </section>
+
+                <section id="installation" class="section">
+                    <h2>Installation</h2>
+                    <p>Installing CSV 2 Sheets is straightforward and takes just a few minutes.</p>
+
+                    <ol class="step-list">
+                        <li>
+                            <strong>Install from Chrome Web Store</strong>
+                            <p>Visit the Chrome Web Store and search for "CSV 2 Sheets" or click the install button below.</p>
+                            <a href="#" class="btn btn-primary">Install Extension</a>
+                        </li>
+                        <li>
+                            <strong>Grant Permissions</strong>
+                            <p>The extension will request permissions to access your downloads and Google Sheets. These permissions are necessary for the extension to function properly.</p>
+                        </li>
+                        <li>
+                            <strong>Authenticate with Google</strong>
+                            <p>Click the extension icon and sign in with your Google account to authorize access to Google Sheets.</p>
+                        </li>
+                        <li>
+                            <strong>Test Installation</strong>
+                            <p>Download a sample CSV file and verify that the extension detects it and offers upload options.</p>
+                        </li>
+                    </ol>
+
+                    <div class="alert">
+                        <div class="alert-title">System Requirements</div>
+                        <p class="alert-content">Chrome 88+ or any Chromium-based browser. Requires active internet connection for Google Sheets integration.</p>
+                    </div>
+                </section>
+
+                <section id="basic-usage" class="section">
+                    <h2>Basic Usage</h2>
+                    <p>Once installed, CSV 2 Sheets automatically monitors your downloads and provides convenient upload options.</p>
+
+                    <h3>Automatic Detection</h3>
+                    <p>When you download a CSV file from any website, CSV 2 Sheets will:</p>
+                    <ul>
+                        <li>Display a browser notification</li>
+                        <li>Show a badge on the extension icon</li>
+                        <li>Add the file to your processing queue</li>
+                    </ul>
+
+                    <h3>Manual Upload</h3>
+                    <p>You can also manually upload CSV files:</p>
+                    <ol class="step-list">
+                        <li>Click the CSV 2 Sheets extension icon</li>
+                        <li>Click "Browse Files" or drag and drop your CSV file</li>
+                        <li>Configure upload settings (optional)</li>
+                        <li>Click "Upload to Sheets"</li>
+                    </ol>
+
+                    <h3>Upload Options</h3>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Option</th>
+                                    <th>Description</th>
+                                    <th>Default</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Sheet Name</td>
+                                    <td>Name of the Google Sheet to create</td>
+                                    <td>CSV filename</td>
+                                </tr>
+                                <tr>
+                                    <td>Include Headers</td>
+                                    <td>Treat first row as column headers</td>
+                                    <td>Yes</td>
+                                </tr>
+                                <tr>
+                                    <td>Delimiter</td>
+                                    <td>Character used to separate values</td>
+                                    <td>Auto-detect</td>
+                                </tr>
+                                <tr>
+                                    <td>Create New Sheet</td>
+                                    <td>Create new sheet or use existing</td>
+                                    <td>New sheet</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section id="advanced-features" class="section">
+                    <h2>Advanced Features</h2>
+                    <p>CSV 2 Sheets offers powerful features for professional users and complex workflows.</p>
+
+                    <div class="feature-grid">
+                        <div class="feature-item">
+                            <h4>Batch Processing</h4>
+                            <p>Process multiple CSV files simultaneously with queue management and progress tracking.</p>
+                        </div>
+                        <div class="feature-item">
+                            <h4>Custom Delimiters</h4>
+                            <p>Support for semicolons, tabs, pipes, and custom delimiter characters.</p>
+                        </div>
+                        <div class="feature-item">
+                            <h4>Data Validation</h4>
+                            <p>Automatic data type detection and validation with error reporting.</p>
+                        </div>
+                        <div class="feature-item">
+                            <h4>Format Templates</h4>
+                            <p>Save and reuse formatting configurations for consistent processing.</p>
+                        </div>
+                        <div class="feature-item">
+                            <h4>Append Mode</h4>
+                            <p>Add new data to existing sheets without overwriting content.</p>
+                        </div>
+                        <div class="feature-item">
+                            <h4>Workflow Automation</h4>
+                            <p>Set up rules for automatic processing based on file patterns.</p>
+                        </div>
+                    </div>
+
+                    <h3>Batch Processing</h3>
+                    <p>To process multiple files:</p>
+                    <ol class="step-list">
+                        <li>Enable "Batch Mode" in the extension popup</li>
+                        <li>Select multiple CSV files or let them accumulate from downloads</li>
+                        <li>Configure shared settings for all files</li>
+                        <li>Click "Process All" to start batch upload</li>
+                    </ol>
+                </section>
+
+                <section id="configuration" class="section">
+                    <h2>Configuration</h2>
+                    <p>Customize CSV 2 Sheets behavior through the settings panel.</p>
+
+                    <h3>General Settings</h3>
+                    <div class="code-block">
+                        <code>
+// Access settings via extension popup
+Settings → General
+- Auto-detect CSV downloads: true
+- Show notifications: true
+- Default sheet location: New sheet
+- Processing timeout: 30 seconds
+                        </code>
+                    </div>
+
+                    <h3>Advanced Configuration</h3>
+                    <div class="code-block">
+                        <code>
+// Advanced options for power users
+Settings → Advanced
+- Custom API endpoints
+- Webhook integrations
+- Debug logging
+- Performance tuning
+                        </code>
+                    </div>
+                </section>
+
+                <section id="troubleshooting" class="section">
+                    <h2>Troubleshooting</h2>
+                    <p>Common issues and solutions for CSV 2 Sheets.</p>
+
+                    <h3>Upload Failures</h3>
+                    <p><strong>Problem:</strong> CSV files fail to upload to Google Sheets</p>
+                    <p><strong>Solutions:</strong></p>
+                    <ul>
+                        <li>Check your internet connection</li>
+                        <li>Verify Google account permissions</li>
+                        <li>Try re-authenticating in extension settings</li>
+                        <li>Check file size limits (varies by plan)</li>
+                    </ul>
+
+                    <h3>Detection Issues</h3>
+                    <p><strong>Problem:</strong> CSV files not automatically detected</p>
+                    <p><strong>Solutions:</strong></p>
+                    <ul>
+                        <li>Ensure auto-detection is enabled in settings</li>
+                        <li>Check that files have .csv extension</li>
+                        <li>Verify download location permissions</li>
+                        <li>Try manual upload as alternative</li>
+                    </ul>
+
+                    <h3>Performance Issues</h3>
+                    <p><strong>Problem:</strong> Slow processing for large files</p>
+                    <p><strong>Solutions:</strong></p>
+                    <ul>
+                        <li>Close unnecessary browser tabs</li>
+                        <li>Process files individually instead of batches</li>
+                        <li>Check available system memory</li>
+                        <li>Consider upgrading to Pro plan for faster processing</li>
+                    </ul>
+                </section>
+
+                <section id="api-reference" class="section">
+                    <h2>API Reference</h2>
+                    <p>For developers integrating with CSV 2 Sheets programmatically.</p>
+
+                    <h3>Extension API</h3>
+                    <div class="code-block">
+                        <code>
+// Send message to extension
+chrome.runtime.sendMessage('csv2sheets-extension-id', {
+  action: 'upload',
+  data: csvData,
+  options: {
+    sheetName: 'My Data',
+    includeHeaders: true,
+    delimiter: ','
+  }
+});
+                        </code>
+                    </div>
+
+                    <h3>Webhook Integration</h3>
+                    <div class="code-block">
+                        <code>
+// Configure webhook for upload notifications
+{
+  "webhook_url": "https://your-app.com/webhook",
+  "events": ["upload_complete", "upload_failed"],
+  "auth": {
+    "type": "bearer",
+    "token": "your-auth-token"
+  }
+}
+                        </code>
+                    </div>
+                </section>
+
+                <section id="changelog" class="section">
+                    <h2>Changelog</h2>
+                    <p>Recent updates and version history.</p>
+
+                    <h3>Version 2.1.0 - Latest</h3>
+                    <ul>
+                        <li>Added batch processing capabilities</li>
+                        <li>Improved auto-detection accuracy</li>
+                        <li>Enhanced error handling and reporting</li>
+                        <li>Performance optimizations for large files</li>
+                    </ul>
+
+                    <h3>Version 2.0.0</h3>
+                    <ul>
+                        <li>Complete UI redesign</li>
+                        <li>Advanced configuration options</li>
+                        <li>API integration support</li>
+                        <li>Team collaboration features</li>
+                    </ul>
+
+                    <h3>Version 1.5.0</h3>
+                    <ul>
+                        <li>Custom delimiter support</li>
+                        <li>Append mode functionality</li>
+                        <li>Format template system</li>
+                        <li>Webhook integration</li>
+                    </ul>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Product</h4>
+                    <a href="features.html">Features</a>
+                    <a href="pricing.html">Pricing</a>
+                    <a href="#">Updates</a>
+                    <a href="#">Roadmap</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <a href="support.html">Help Center</a>
+                    <a href="documentation.html">Documentation</a>
+                    <a href="#">Community</a>
+                    <a href="#">Contact</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Company</h4>
+                    <a href="#">About</a>
+                    <a href="#">Blog</a>
+                    <a href="#">Careers</a>
+                    <a href="#">Press</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <a href="#">Privacy</a>
+                    <a href="#">Terms</a>
+                    <a href="#">Security</a>
+                    <a href="#">Compliance</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 CSV 2 Sheets. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Support - CSV 2 Sheets</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #0f0f0f;
+            --bg-secondary: #1a1a1a;
+            --bg-tertiary: #262626;
+            --text-primary: #ffffff;
+            --text-secondary: #a3a3a3;
+            --accent: #10b981;
+            --accent-hover: #059669;
+            --border: #404040;
+            --gradient: linear-gradient(135deg, #10b981, #3b82f6);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        header {
+            background: rgba(15, 15, 15, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .logo::before {
+            content: '📊';
+            margin-right: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.3s;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--text-primary);
+        }
+
+        .hero {
+            padding: 4rem 0;
+            text-align: center;
+            background: radial-gradient(circle at center, rgba(16, 185, 129, 0.1) 0%, transparent 50%);
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .quick-help {
+            background: var(--bg-secondary);
+            padding: 3rem 0;
+        }
+
+        .help-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .help-card {
+            background: var(--bg-primary);
+            border: 1px solid var(--border);
+            border-radius: 1rem;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .help-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent);
+        }
+
+        .help-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .help-card h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+        .help-card p {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+        }
+
+        .help-link {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .help-link:hover {
+            color: var(--accent-hover);
+        }
+
+        .troubleshooting {
+            background: var(--bg-primary);
+            padding: 4rem 0;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            text-align: center;
+            color: var(--text-primary);
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            text-align: center;
+            margin-bottom: 3rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .problem-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .problem-item {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 1rem;
+            overflow: hidden;
+        }
+
+        .problem-question {
+            padding: 1.5rem 2rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.3s;
+        }
+
+        .problem-question:hover {
+            background: var(--bg-tertiary);
+        }
+
+        .problem-answer {
+            padding: 0 2rem 1.5rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .solution-steps {
+            margin: 1rem 0;
+            padding-left: 1rem;
+        }
+
+        .solution-steps li {
+            margin-bottom: 0.5rem;
+            color: var(--text-secondary);
+        }
+
+        .contact-section {
+            background: var(--bg-secondary);
+            padding: 4rem 0;
+            text-align: center;
+        }
+
+        .contact-card {
+            background: var(--bg-primary);
+            border: 2px solid var(--accent);
+            border-radius: 2rem;
+            padding: 3rem 2rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .contact-icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-card h3 {
+            font-size: 1.5rem;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+        }
+
+        .contact-card p {
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            padding: 1rem 2rem;
+            border-radius: 0.75rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 1.1rem;
+        }
+
+        .btn-primary {
+            background: var(--gradient);
+            color: white;
+            box-shadow: 0 4px 14px rgba(16, 185, 129, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+        }
+
+        .status-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            border-radius: 2rem;
+            padding: 0.5rem 1rem;
+            font-size: 0.9rem;
+            color: var(--accent);
+            margin-bottom: 2rem;
+        }
+
+        footer {
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border);
+            padding: 3rem 0 2rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h4 {
+            color: var(--text-primary);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .footer-section a {
+            display: block;
+            color: var(--text-secondary);
+            text-decoration: none;
+            margin-bottom: 0.5rem;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: var(--accent);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid var(--border);
+            padding-top: 2rem;
+            text-align: center;
+        }
+
+        .footer-bottom p {
+            color: var(--text-secondary);
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .help-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">CSV 2 Sheets</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="features.html">Features</a></li>
+                <li><a href="pricing.html">Pricing</a></li>
+                <li><a href="documentation.html">Docs</a></li>
+                <li><a href="support.html" class="active">Support</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <div class="status-indicator">
+                <span>🟢</span> All systems running smoothly
+            </div>
+            <h1>We're Here to Help</h1>
+            <p>Having trouble? No worries. Most issues are super quick to fix. Let's get you back to uploading CSVs!</p>
+        </div>
+    </section>
+
+    <section class="quick-help">
+        <div class="container">
+            <div class="help-grid">
+                <div class="help-card">
+                    <div class="help-icon">🚀</div>
+                    <h3>Quick Start</h3>
+                    <p>New to CSV 2 Sheets? Here's everything you need to know in 2 minutes.</p>
+                    <a href="#quick-start" class="help-link">Get Started →</a>
+                </div>
+                
+                <div class="help-card">
+                    <div class="help-icon">🔧</div>
+                    <h3>Troubleshooting</h3>
+                    <p>Extension not working? CSV not detecting? We've got the fixes.</p>
+                    <a href="#troubleshooting" class="help-link">Fix Issues →</a>
+                </div>
+                
+                <div class="help-card">
+                    <div class="help-icon">💬</div>
+                    <h3>Contact Us</h3>
+                    <p>Can't find what you need? Email us and we'll actually respond (really!).</p>
+                    <a href="#contact" class="help-link">Get Help →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="troubleshooting" class="troubleshooting">
+        <div class="container">
+            <h2 class="section-title">Common Issues & Quick Fixes</h2>
+            <p class="section-subtitle">Most problems have simple solutions. Here are the ones we see most often:</p>
+            
+            <div class="problem-list">
+                <div class="problem-item">
+                    <div class="problem-question">
+                        Extension not detecting my CSV downloads
+                    </div>
+                    <div class="problem-answer">
+                        <p>This usually happens when:</p>
+                        <ol class="solution-steps">
+                            <li>The extension needs permission to access downloads - click the extension icon and grant permission</li>
+                            <li>You're downloading from a site that uses a different file format - try downloading again</li>
+                            <li>The CSV file is very small (under 100 bytes) - our detector skips tiny files</li>
+                            <li>Your browser blocked the popup - check if popup blocking is enabled</li>
+                        </ol>
+                        <p><strong>Quick fix:</strong> Click the extension icon and try the "Test Detection" button.</p>
+                    </div>
+                </div>
+
+                <div class="problem-item">
+                    <div class="problem-question">
+                        "Failed to connect to Google Sheets" error
+                    </div>
+                    <div class="problem-answer">
+                        <p>This means we couldn't authenticate with Google. Here's how to fix it:</p>
+                        <ol class="solution-steps">
+                            <li>Click the extension icon and go to Settings</li>
+                            <li>Click "Disconnect and Reconnect to Google"</li>
+                            <li>Follow the login prompts again</li>
+                            <li>Make sure you're signed into the right Google account</li>
+                        </ol>
+                        <p><strong>Note:</strong> This sometimes happens if you change your Google password.</p>
+                    </div>
+                </div>
+
+                <div class="problem-item">
+                    <div class="problem-question">
+                        CSV uploaded but formatting looks weird
+                    </div>
+                    <div class="problem-answer">
+                        <p>CSV formatting can be tricky! Try these solutions:</p>
+                        <ol class="solution-steps">
+                            <li>In the extension, click "Advanced Options" before uploading</li>
+                            <li>Try changing the delimiter setting (comma, tab, or custom)</li>
+                            <li>Check if "Auto-format numbers and dates" should be enabled/disabled</li>
+                            <li>For weird CSV files, try the "Skip first row" option</li>
+                        </ol>
+                        <p><strong>Pro tip:</strong> You can always undo the last upload and try again with different settings!</p>
+                    </div>
+                </div>
+
+                <div class="problem-item">
+                    <div class="problem-question">
+                        Extension icon is gray/disabled
+                    </div>
+                    <div class="problem-answer">
+                        <p>This usually means:</p>
+                        <ol class="solution-steps">
+                            <li>The extension isn't enabled - check your Chrome extensions page</li>
+                            <li>You need to refresh the current webpage</li>
+                            <li>The extension crashed - disable and re-enable it</li>
+                            <li>Chrome needs to be restarted</li>
+                        </ol>
+                        <p><strong>Quick fix:</strong> Right-click the extension icon and click "Reload".</p>
+                    </div>
+                </div>
+
+                <div class="problem-item">
+                    <div class="problem-question">
+                        "Can't find my Google Sheets" when browsing
+                    </div>
+                    <div class="problem-answer">
+                        <p>If your sheets aren't showing up:</p>
+                        <ol class="solution-steps">
+                            <li>Make sure you're signed into the right Google account</li>
+                            <li>Check if the sheets are in a different Google Drive folder</li>
+                            <li>Try refreshing the extension by closing and reopening it</li>
+                            <li>Use the manual URL input option instead</li>
+                        </ol>
+                        <p><strong>Alternative:</strong> Just paste the Google Sheet URL directly in the manual input field.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <div class="contact-card">
+                <div class="contact-icon">💌</div>
+                <h3>Still Need Help?</h3>
+                <p>Send us an email and we'll get back to you within 24 hours (usually much faster). Include details about what you were trying to do and what went wrong.</p>
+                <a href="mailto:support@csv2sheets.com" class="btn btn-primary">
+                    📧 Email Support
+                </a>
+                <p style="margin-top: 1rem; font-size: 0.9rem; opacity: 0.8;">
+                    We're real humans who actually use this extension too!
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Product</h4>
+                    <a href="features.html">Features</a>
+                    <a href="pricing.html">Pricing</a>
+                    <a href="#">Updates</a>
+                    <a href="#">Roadmap</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <a href="support.html">Help Center</a>
+                    <a href="documentation.html">Documentation</a>
+                    <a href="#">Community</a>
+                    <a href="#">Contact</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Company</h4>
+                    <a href="#">About</a>
+                    <a href="#">Blog</a>
+                    <a href="#">Careers</a>
+                    <a href="#">Press</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <a href="#">Privacy</a>
+                    <a href="#">Terms</a>
+                    <a href="#">Security</a>
+                    <a href="#">Compliance</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 CSV 2 Sheets. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simple accordion functionality for troubleshooting
+        document.addEventListener('DOMContentLoaded', function() {
+            const problemQuestions = document.querySelectorAll('.problem-question');
+            
+            problemQuestions.forEach(question => {
+                question.addEventListener('click', function() {
+                    const answer = this.nextElementSibling;
+                    const isVisible = answer.style.display === 'block';
+                    
+                    // Close all other answers
+                    document.querySelectorAll('.problem-answer').forEach(a => {
+                        a.style.display = 'none';
+                    });
+                    
+                    // Toggle current answer
+                    answer.style.display = isVisible ? 'none' : 'block';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
